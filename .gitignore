@@ -1,0 +1,15 @@
+# Salidas de compilacion locales.
+build/
+out/
+
+# Archivos temporales comunes de editores.
+*.user
+*.suo
+*.swp
+*.tmp
+
+# Ejecutables generados.
+*.exe
+*.obj
+*.pdb
+*.ilk
