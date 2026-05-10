@@ -27,6 +27,14 @@ target_link_libraries(sparc_cli
         sparc_core
 )
 
+if(MINGW)
+    target_link_options(sparc_cli
+        PRIVATE
+            -static-libgcc
+            -static-libstdc++
+    )
+endif()
+
 # La interfaz grafica usa Win32 puro para no depender de Qt, wxWidgets u otras
 # librerias externas. Solo se crea cuando el proyecto se compila en Windows.
 if(WIN32)
@@ -44,4 +52,12 @@ if(WIN32)
             WIN32_LEAN_AND_MEAN
             NOMINMAX
     )
+
+    if(MINGW)
+        target_link_options(sparc_gui
+            PRIVATE
+                -static-libgcc
+                -static-libstdc++
+        )
+    endif()
 endif()
